@@ -1,0 +1,12 @@
+[
+    {
+      "id": "shared-test-1",
+      "name": "Shared Demo Story",
+      "description": "A test shared story for sync",
+      "tags": ["test", "shared"],
+      "intercepts": [],
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "visibility": "shared"
+    }
+  ]
