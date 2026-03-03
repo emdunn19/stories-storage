@@ -1,0 +1,23 @@
+{
+    "id": "shared-test-1",
+    "name": "Shared Demo Story",
+    "description": "A test shared story for sync",
+    "tags": ["test", "shared"],
+    "intercepts": [
+      {
+        "id": "intercept-shared-1",
+        "name": "Mock allocations endpoint",
+        "urlPattern": "/api/v1/allocations*",
+        "method": "GET",
+        "statusCode": 200,
+        "responseBody":
+  "{\"results\":[{\"id\":1,\"name\":\"Engineering\",\"allocation\":85}]}",
+        "enabled": true,
+        "createdAt": "2026-01-01T00:00:00Z",
+        "updatedAt": "2026-01-01T00:00:00Z"
+      }
+    ],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z",
+    "visibility": "shared"
+  }
