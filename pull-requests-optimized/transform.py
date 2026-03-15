@@ -7,7 +7,7 @@ from collections import Counter
 random.seed(42)  # Reproducible
 
 def load_file(fname):
-    path = f'/Users/emilydunn/Development/pull-requests-optimized/{fname}.json'
+    path = f'/Users/emilydunn/stories-storage/pull-requests-optimized/{fname}.json'
     with open(path, 'rb') as f:
         content = f.read()
     last_bracket = content.rfind(b']')
@@ -15,7 +15,7 @@ def load_file(fname):
     return json.loads(content)
 
 def save_file(fname, data):
-    path = f'/Users/emilydunn/Development/pull-requests-optimized/{fname}.json'
+    path = f'/Users/emilydunn/stories-storage/pull-requests-optimized/{fname}.json'
     with open(path, 'w') as f:
         json.dump(data, f, separators=(',', ':'))
     print(f"  Wrote {path} ({len(data)} records)")
@@ -58,12 +58,12 @@ for pr in data:
 # Adoption targets per month: {month: {tool: count}}
 # Total PRs: Sep=552, Oct=509, Nov=324, Dec=566, Jan=467, Feb=470
 ADOPTION = {
-    '2025-09': {'GC': 80},                                                          # 80/552 = 14.5%
-    '2025-10': {'GC': 75, 'CURS': 25},                                              # 100/509 = 19.6%
-    '2025-11': {'GC': 40, 'CURS': 20, 'AQ': 10, 'GEM': 15, 'WDS': 10, 'CLD': 5},  # 100/324 = 30.9%
-    '2025-12': {'GC': 45, 'CURS': 25, 'AQ': 15, 'GEM': 30, 'WDS': 20, 'CLD': 60}, # 195/566 = 34.5%
-    '2026-01': {'GC': 35, 'CURS': 20, 'AQ': 10, 'GEM': 25, 'WDS': 15, 'CLD': 150},# 255/467 = 54.6%
-    '2026-02': {'GC': 40, 'CURS': 15, 'AQ': 10, 'GEM': 20, 'WDS': 10, 'CLD': 210},# 305/470 = 64.9%
+    '2025-10': {'GC': 80},                                                          # 80/552 = 14.5%
+    '2025-11': {'GC': 75, 'CURS': 25},                                              # 100/509 = 19.6%
+    '2025-12': {'GC': 40, 'CURS': 20, 'AQ': 10, 'GEM': 15, 'WDS': 10, 'CLD': 5},  # 100/324 = 30.9%
+    '2026-01': {'GC': 45, 'CURS': 25, 'AQ': 15, 'GEM': 30, 'WDS': 20, 'CLD': 60}, # 195/566 = 34.5%
+    '2026-02': {'GC': 35, 'CURS': 20, 'AQ': 10, 'GEM': 25, 'WDS': 15, 'CLD': 150},# 255/467 = 54.6%
+    '2026-03': {'GC': 40, 'CURS': 15, 'AQ': 10, 'GEM': 20, 'WDS': 10, 'CLD': 210},# 305/470 = 64.9%
 }
 
 # For each month, we need to pick which PRs get AI-assisted.
