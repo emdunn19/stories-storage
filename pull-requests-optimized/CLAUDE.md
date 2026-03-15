@@ -69,9 +69,9 @@ Each file is a JSON array of PR objects:
 
 ## Dataset Stats
 
-- **2,888 total PRs** across 6 months (Sep 2025 – Feb 2026)
+- **2,888 total PRs** across 6 months (currently Oct 2025 – Mar 2026, shifted forward as needed)
 - **64 unique developers**, **37 unique repos**
-- PRs per month: Sep=552, Oct=509, Nov=324, Dec=566, Jan=467, Feb=470
+- PRs per month (in order): 552, 509, 324, 566, 467, 470
 
 ## Demo Narrative
 
@@ -128,7 +128,43 @@ Non-AI baseline: ~5.79 days issue, ~2.00 days PR
 
 ~12% of AI-assisted PRs have 2 tools assigned (e.g., someone using Copilot + Claude). These appear with both tools in the alltools file but only their respective tool in per-tool files.
 
-## How to regenerate
+## Monthly date shift procedure
+
+The demo environment defaults to "last 6 months". When the month rolls over, the oldest month falls out of range and the newest month is empty. To fix this, shift all dates forward by 1 month.
+
+**IMPORTANT: Do NOT re-run `transform.py`.** The modified files contain carefully tuned PR selections, tool assignments, and cycle time values. Re-running the transform will re-randomize everything and produce different metric values, even with the same seed, because PRs land in different month buckets after the shift.
+
+### What to shift
+
+1. **`*modified.json` files (7 files)** — Shift only the `mergedDate` field on each PR forward by 1 month. Do NOT change any other fields (`cycleTimeHours`, `issueCycleTimeHours`, `assistedByCodingTool`, `codingTools`, `size`, `codeComplexity`, `reviewComplexity`, etc.).
+
+2. **`*original.json` files (7 files)** — Same as above, shift only `mergedDate` forward by 1 month.
+
+3. **`stories/ai-impact-master.json`** — The story file used by the Chrome extension. Within this file:
+   - **Intercepts 6–12 (PR data)**: Replace `responseBody` with the contents of the corresponding updated `*modified.json` file. Only update `responseBody`, not `originalResponseBody`.
+   - **Intercepts 0–5 (weekly-adoption, people, resolved-issues, accepted-lines)**: Shift all date values in `responseBody` forward by 1 month. Only update `responseBody`, not `originalResponseBody`.
+
+### File-to-intercept mapping for PR data
+
+| Intercept | Name | Tool param | Source file |
+|---|---|---|---|
+| 6 | All PR's | ALL | `alltoolsmodified.json` |
+| 7 | AQ PR's | AQ | `amazonqmodified.json` |
+| 8 | GEM PR's | GEM | `geminimodified.json` |
+| 9 | CURS PR's | CURS | `cursormodified.json` |
+| 10 | GC PR's | GC | `copilotmodified.json` |
+| 11 | WDS PR's | WDS | `windsurfmodified.json` |
+| 12 | CLD PR's | CLD | `claudemodified.json` |
+
+### Date shift logic
+
+When shifting a date forward by 1 month, clamp the day to the max days in the new month (e.g., Jan 31 becomes Feb 28).
+
+### `transform.py` and `ADOPTION` dict
+
+`transform.py` is only needed if you want to regenerate the dataset from scratch (new PR selections, new randomization). If you do re-run it, you must also shift the `ADOPTION` dict keys to match the new month range. But for routine monthly shifts, do NOT use it.
+
+## How to regenerate from scratch
 
 The transformation is driven by `transform.py`. Key parameters to modify:
 
@@ -139,6 +175,8 @@ The transformation is driven by `transform.py`. Key parameters to modify:
 - `random.seed(42)` — change seed to get different PR selections while keeping the same distribution targets
 
 Run: `python3 transform.py` from this directory.
+
+**Warning:** Re-running the transform will produce different metric values than the current dataset. Only do this if you intentionally want to create a new baseline.
 
 ## Reference
 
