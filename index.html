@@ -20,7 +20,7 @@
   <h1>Jellyfish Demo Stories</h1>
   <p class="meta" id="meta"></p>
   <table>
-    <thead><tr><th>Story</th><th></th></tr></thead>
+    <thead><tr><th>Story</th></tr></thead>
     <tbody id="tbody"></tbody>
   </table>
 
@@ -31,10 +31,7 @@
         document.getElementById('meta').textContent = `${files.length} stories`;
         const tbody = document.getElementById('tbody');
         tbody.innerHTML = files.map(f =>
-          `<tr>
-            <td><a href="${f}">${f.replace(/\.json$/, '')}</a></td>
-            <td><a href="${f}" download>Download</a></td>
-          </tr>`
+          `<tr><td><a href="${f}">${f.replace(/^stories\//, '').replace(/\.json$/, '')}</a></td></tr>`
         ).join('');
       })
       .catch(() => {

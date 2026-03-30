@@ -1,5 +1,5 @@
 [
-  "ai-impact-master.json",
-  "fake-test-delete-demo-story.json",
-  "jf-assistant-suggest-improvements.json"
+  "stories/ai-impact-master.json",
+  "stories/fake-test-delete-demo-story.json",
+  "stories/jf-assistant-suggest-improvements.json"
 ]
